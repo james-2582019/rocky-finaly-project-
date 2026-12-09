@@ -1,0 +1,13 @@
+/* Gaya tambahan untuk semua halaman */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+input:focus {
+  outline: 2px solid #0d9488;
+  outline-offset: 1px;
+}

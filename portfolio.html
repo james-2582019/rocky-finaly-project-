@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio - Rocky Aldi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-stone-50 text-stone-800 flex flex-col min-h-screen">
+
+  <header class="sticky top-0 bg-white border-b border-stone-200">
+    <nav class="max-w-5xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="text-xl font-bold text-teal-600">
+          Rocky Aldi
+        </a>
+
+        <div class="hidden md:flex space-x-5 text-sm">
+          <a href="index.html" class="hover:text-teal-600">Beranda</a>
+          <a href="about.html" class="hover:text-teal-600">Tentang Saya</a>
+          <a href="portfolio.html" class="font-bold text-teal-600">Portofolio</a>
+          <a href="grade.html" class="hover:text-teal-600">Nilai siswa</a>
+          <a href="registration.html" class="hover:text-teal-600">Pendaftaran</a>
+        </div>
+
+        <button id="tombol-menu" type="button" class="md:hidden p-2 rounded border border-stone-300 text-sm">
+          Menu
+        </button>
+      </div>
+
+      <div id="menu-hp" class="hidden md:hidden pb-4 space-y-2 border-t border-stone-200 pt-2 text-sm">
+        <a href="index.html" class="block">Beranda</a>
+        <a href="about.html" class="block">Tentang Saya</a>
+        <a href="portfolio.html" class="block font-bold text-teal-600">Portofolio</a>
+        <a href="grade.html" class="block">Nilai siswa</a>
+        <a href="registration.html" class="block">Pendaftaran</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-10 space-y-8">
+    <div>
+      <h1 class="text-3xl font-bold text-stone-800">Portofolio Proyek</h1>
+      <p class="mt-2 text-sm text-stone-600">
+        3 tugas proyek saya selama di kampus UNAI
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <article class="flex flex-col bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+        <img src="assets/images/praktikum-1.png" alt="Screenshot Web Pribadi UTS" class="w-full h-44 object-cover bg-stone-200">
+        <div class="p-5 flex flex-col flex-grow space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-teal-50 text-teal-700 font-medium">Individu</span>
+            <span class="text-stone-500">UTS 2026</span>
+          </div>
+          <h2 class="text-lg font-bold text-stone-800">Website pribadi pertama saya</h2>
+          <p class="text-sm text-stone-600">
+            ini adalah website pertamaku yang ku buat untuk tugas praktikum HTML sama implementasi tentang saya
+          </p>
+
+
+          <div class="pt-3 mt-auto border-t border-stone-200 text-sm font-medium">
+            <a href="https://web1-about-me-gray.vercel.app/" target="_blank" class="text-teal-600 hover:underline">Vercel</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex flex-col bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+        <img src="assets/images/praktikum-2.png" alt="Screenshot Hitung nilai siswa" class="w-full h-44 object-cover bg-stone-200">
+        <div class="p-5 flex flex-col flex-grow space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-teal-50 text-teal-700 font-medium">Individu</span>
+            <span class="text-stone-500">Praktikum Minggu 10</span>
+          </div>
+          <h2 class="text-lg font-bold text-stone-800">Kalkulator nilai UNAI</h2>
+          <p class="text-sm text-stone-600">
+            ini adalah sistem penilaian siswa unai untuk menghitung nilai final atau mid, koding ini saya dapatkan dari bang Jay Idoan
+          </p>
+
+          <div class="pt-3 mt-auto border-t border-stone-200 text-sm font-medium">
+            <a href="https://youtu.be/OIjn2PiYd_A?si=bk0SjN8RKEGCCiAk" target="_blank" class="text-teal-600 hover:underline">Youtube saya</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex flex-col bg-white rounded-xl border border-stone-200 overflow-hidden shadow-sm">
+        <img src="assets/images/praktikum-3.jpeg" alt="Screenshot Database Sistem Kasir" class="w-full h-44 object-cover bg-stone-200">
+        <div class="p-5 flex flex-col flex-grow space-y-3">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-0.5 rounded bg-amber-50 text-amber-700 font-medium">Kelompok</span>
+            <span class="text-stone-500">Tugas Mata Kuliah</span>
+          </div>
+          <h2 class="text-lg font-bold text-stone-800">Database sistem kasir</h2>
+          <p class="text-sm text-stone-600">
+            tugas yang diberikan dari sir pandia untuk membuat databse sistem kasir dengan menggunakan mysql workbench dan dosen saya menguji pemahaman setiap kelompok
+          </p>
+
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-6 mt-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-stone-500">
+      <p>&copy; <span id="tahun"></span> Rocky Aldi Abadi Bangun - Tugas Akhir Pemrograman Web I</p>
+      <div class="flex gap-4">
+        <a href="https://www.tiktok.com/@dialdenial?_r=1&_t=ZS-9C3NtBYmV8e" target="_blank" class="hover:text-teal-600">tiktok</a>
+        <a href="https://www.instagram.com/aldi.bgn/" target="_blank" class="hover:text-teal-600">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

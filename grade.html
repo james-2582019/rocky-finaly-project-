@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nilai siswa - Rocky Aldi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-stone-50 text-stone-800 flex flex-col min-h-screen">
+
+  <header class="sticky top-0 bg-white border-b border-stone-200">
+    <nav class="max-w-5xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="text-xl font-bold text-teal-600">
+          Rocky Aldi
+        </a>
+
+        <div class="hidden md:flex space-x-5 text-sm">
+          <a href="index.html" class="hover:text-teal-600">Beranda</a>
+          <a href="about.html" class="hover:text-teal-600">Tentang Saya</a>
+          <a href="portfolio.html" class="hover:text-teal-600">Portofolio</a>
+          <a href="grade.html" class="font-bold text-teal-600">Nilai siswa</a>
+          <a href="registration.html" class="hover:text-teal-600">Pendaftaran</a>
+        </div>
+
+        <button id="tombol-menu" type="button" class="md:hidden p-2 rounded border border-stone-300 text-sm">
+          Menu
+        </button>
+      </div>
+
+      <div id="menu-hp" class="hidden md:hidden pb-4 space-y-2 border-t border-stone-200 pt-2 text-sm">
+        <a href="index.html" class="block">Beranda</a>
+        <a href="about.html" class="block">Tentang Saya</a>
+        <a href="portfolio.html" class="block">Portofolio</a>
+        <a href="grade.html" class="block font-bold text-teal-600">Nilai siswa</a>
+        <a href="registration.html" class="block">Pendaftaran</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-10 space-y-8">
+    <div>
+      <h1 class="text-3xl font-bold text-stone-800">Hitung nilai siswa</h1>
+      <p class="mt-2 text-stone-600 text-sm">
+        Hitung rata-rata, nilai huruf, dan IPK sesuai standar nilai UNAI.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+        <h2 class="text-lg font-bold mb-4">Input Data Mahasiswa</h2>
+
+        <div id="pesan-error" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+
+        <form id="form-nilai" novalidate class="space-y-4">
+          <div>
+            <label for="nama-siswa" class="block text-sm font-medium mb-1">Nama mahasiswa</label>
+            <input type="text" id="nama-siswa" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+          </div>
+
+          <div>
+            <label for="nim-siswa" class="block text-sm font-medium mb-1">NIM</label>
+            <input type="text" id="nim-siswa" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label for="tugas1" class="block text-sm font-medium mb-1">Tugas 1</label>
+              <input type="number" id="tugas1" min="0" max="100" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            </div>
+            <div>
+              <label for="tugas2" class="block text-sm font-medium mb-1">Tugas 2</label>
+              <input type="number" id="tugas2" min="0" max="100" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            </div>
+            <div>
+              <label for="tugas3" class="block text-sm font-medium mb-1">Tugas 3</label>
+              <input type="number" id="tugas3" min="0" max="100" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button type="submit" id="tombol-hitung" class="flex-1 px-4 py-2.5 rounded-lg bg-teal-600 text-white font-medium hover:bg-teal-700">
+              Hitung nilai
+            </button>
+            <button type="button" id="tombol-reset" class="px-4 py-2.5 rounded-lg bg-stone-200 hover:bg-stone-300">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="space-y-5">
+        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+          <h2 class="text-lg font-bold mb-4">Hasil Perhitungan</h2>
+
+          <div id="hasil-kosong" class="py-8 text-center text-stone-400 text-sm">
+            Isi form di samping lalu klik <strong>Hitung Nilai</strong>.
+          </div>
+
+          <div id="isi-hasil" class="hidden space-y-4">
+            <div class="p-3 rounded-lg bg-stone-50 text-sm space-y-1">
+              <p>Nama: <strong id="out-nama"></strong></p>
+              <p>NIM: <strong id="out-nim"></strong></p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-lg bg-teal-50">
+                <span class="block text-xs text-stone-500">Rata-rata</span>
+                <span id="out-rata" class="text-xl font-bold text-teal-600"></span>
+              </div>
+              <div class="p-3 rounded-lg bg-green-50">
+                <span class="block text-xs text-stone-500">Nilai Huruf</span>
+                <span id="out-huruf" class="text-xl font-bold text-green-600"></span>
+              </div>
+              <div class="p-3 rounded-lg bg-stone-100">
+                <span class="block text-xs text-stone-500">Poin IPK</span>
+                <span id="out-ipk" class="text-xl font-bold"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="bg-white p-4 rounded-xl border border-stone-200 text-sm shadow-sm">
+          <summary class="font-semibold cursor-pointer">
+            Lihat Standar Konversi Nilai UNAI
+          </summary>
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-1">Skor</th><th class="py-1">Huruf</th><th class="py-1">Poin</th>
+                  <th class="py-1 pl-4">Skor</th><th class="py-1">Huruf</th><th class="py-1">Poin</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="py-1">96-100</td><td>A</td><td>4.00</td><td class="pl-4">65-69</td><td>C</td><td>2.00</td></tr>
+                <tr><td class="py-1">90-95</td><td>A-</td><td>3.67</td><td class="pl-4">60-64</td><td>C-</td><td>1.67</td></tr>
+                <tr><td class="py-1">86-89</td><td>B+</td><td>3.33</td><td class="pl-4">55-59</td><td>D+</td><td>1.33</td></tr>
+                <tr><td class="py-1">80-85</td><td>B</td><td>3.00</td><td class="pl-4">50-54</td><td>D</td><td>1.00</td></tr>
+                <tr><td class="py-1">76-79</td><td>B-</td><td>2.67</td><td class="pl-4">0-49</td><td>F</td><td>0.00</td></tr>
+                <tr><td class="py-1">70-75</td><td>C+</td><td>2.33</td><td colspan="3"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold">Riwayat Perhitungan</h2>
+        <button type="button" id="tombol-hapus-riwayat" class="hidden px-3 py-1 rounded text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100">
+          Hapus Riwayat
+        </button>
+      </div>
+
+      <p id="riwayat-kosong" class="text-sm text-stone-500">
+        Belum ada data yang dihitung.
+      </p>
+
+      <div id="tabel-riwayat" class="hidden overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-stone-200 text-stone-500 text-xs">
+              <th class="py-2 pr-4">Nama</th>
+              <th class="py-2 pr-4">NIM</th>
+              <th class="py-2 pr-4">Tugas (1/2/3)</th>
+              <th class="py-2 pr-4">Rata-rata</th>
+              <th class="py-2 pr-4">Huruf</th>
+              <th class="py-2">IPK</th>
+            </tr>
+          </thead>
+          <tbody id="isi-riwayat" class="divide-y divide-stone-200"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-6 mt-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-stone-500">
+      <p>&copy; <span id="tahun"></span> Rocky Aldi Abadi Bangun - Tugas Akhir Pemrograman Web I</p>
+      <div class="flex gap-4">
+        <a href="https://www.tiktok.com/@dialdenial?_r=1&_t=ZS-9C3NtBYmV8e" target="_blank" class="hover:text-teal-600">tiktok</a>
+        <a href="https://www.instagram.com/aldi.bgn/" target="_blank" class="hover:text-teal-600">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/grade.js"></script>
+</body>
+</html>

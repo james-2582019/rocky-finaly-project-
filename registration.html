@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran - Rocky Aldi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-stone-50 text-stone-800 flex flex-col min-h-screen">
+
+  <header class="sticky top-0 bg-white border-b border-stone-200">
+    <nav class="max-w-5xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="text-xl font-bold text-teal-600">
+          Rocky Aldi
+        </a>
+
+        <div class="hidden md:flex space-x-5 text-sm">
+          <a href="index.html" class="hover:text-teal-600">Beranda</a>
+          <a href="about.html" class="hover:text-teal-600">Tentang Saya</a>
+          <a href="portfolio.html" class="hover:text-teal-600">Portofolio</a>
+          <a href="grade.html" class="hover:text-teal-600">Nilai siswa</a>
+          <a href="registration.html" class="font-bold text-teal-600">Pendaftaran</a>
+        </div>
+
+        <button id="tombol-menu" type="button" class="md:hidden p-2 rounded border border-stone-300 text-sm">
+          Menu
+        </button>
+      </div>
+
+      <div id="menu-hp" class="hidden md:hidden pb-4 space-y-2 border-t border-stone-200 pt-2 text-sm">
+        <a href="index.html" class="block">Beranda</a>
+        <a href="about.html" class="block">Tentang Saya</a>
+        <a href="portfolio.html" class="block">Portofolio</a>
+        <a href="grade.html" class="block">Nilai siswa</a>
+        <a href="registration.html" class="block font-bold text-teal-600">Pendaftaran</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow max-w-2xl mx-auto w-full px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-3xl font-bold text-stone-800">Formulir pendaftaran</h1>
+      <p class="mt-2 text-sm text-stone-600">
+        silakan kirim dulu namamu disini
+      </p>
+    </div>
+
+    <section class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+      <form id="form-daftar" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="nama-depan" class="block text-sm font-medium mb-1">
+              nama depan <span class="text-red-500"></span>
+            </label>
+            <input type="text" id="nama-depan" name="nama-depan" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            <p id="error-nama-depan" class="hidden mt-1 text-xs text-red-600"></p>
+          </div>
+
+          <div>
+            <label for="nama-belakang" class="block text-sm font-medium mb-1">
+              nama belakang <span class="text-red-500"></span>
+            </label>
+            <input type="text" id="nama-belakang" name="nama-belakang" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            <p id="error-nama-belakang" class="hidden mt-1 text-xs text-red-600"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="nim" class="block text-sm font-medium mb-1">
+              nim <span class="text-red-500"></span>
+            </label>
+            <input type="text" id="nim" name="nim" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            <p id="error-nim" class="hidden mt-1 text-xs text-red-600"></p>
+          </div>
+
+          <div>
+            <label for="telepon" class="block text-sm font-medium mb-1">
+              nomor telepon <span class="text-red-500"></span>
+            </label>
+            <input type="text" id="telepon" name="telepon" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            <p id="error-telepon" class="hidden mt-1 text-xs text-red-600"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium mb-1">
+            email unai <span class="text-red-500"></span>
+          </label>
+          <input type="email" id="email" name="email" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+          <p id="error-email" class="hidden mt-1 text-xs text-red-600"></p>
+        </div>
+
+        <div>
+          <label for="kata-sandi" class="block text-sm font-medium mb-1">
+            kata sandi <span class="text-red-500"></span>
+          </label>
+          <div class="flex gap-2">
+            <input type="password" id="kata-sandi" name="kata-sandi" class="w-full px-3 py-2 rounded-lg border border-stone-300 bg-white">
+            <button type="button" id="tombol-lihat" class="px-3 py-2 rounded-lg border border-stone-300 text-xs font-medium bg-stone-100 hover:bg-stone-200">
+              lihat
+            </button>
+          </div>
+          <p id="error-kata-sandi" class="hidden mt-1 text-xs text-red-600"></p>
+
+        </div>
+
+        <div class="pt-2">
+          <button type="submit" class="w-full py-2.5 px-4 rounded-lg font-medium text-white bg-teal-600 hover:bg-teal-700">
+            Kirim pendaftaran
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 py-6 mt-10">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-stone-500">
+      <p>&copy; <span id="tahun"></span> Rocky Aldi Abadi Bangun - Tugas Akhir Pemrograman Web I</p>
+      <div class="flex gap-4">
+        <a href="https://www.tiktok.com/@dialdenial?_r=1&_t=ZS-9C3NtBYmV8e" target="_blank" class="hover:text-teal-600">tiktok</a>
+        <a href="https://www.instagram.com/aldi.bgn/" target="_blank" class="hover:text-teal-600">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/registration.js"></script>
+</body>
+</html>
